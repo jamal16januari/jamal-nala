@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Nala & Jamal ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* NIGHT BACKGROUND */
+body{
+    height:100vh;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 30% 25%, #2b2f55 0%, transparent 45%),
+        radial-gradient(circle at 70% 30%, #3a2b55 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, #1e3a5f 0%, transparent 45%),
+        linear-gradient(135deg, #0f1020, #14162b);
+    font-family:'Segoe UI', system-ui, sans-serif;
+}
+
+/* FLOATING RED HEART */
+.love{
+    position:absolute;
+    font-size:14px;
+    opacity:.35;
+    animation: floatSoft ease-in-out infinite;
+    pointer-events:none;
+    filter: drop-shadow(0 0 8px rgba(255,80,80,.6));
+}
+@keyframes floatSoft{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-26px)}
+    100%{transform:translateY(0)}
+}
+
+/* SPARKLE */
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    opacity:.6;
+    animation: twinkle 3s ease-in-out infinite;
+    box-shadow:0 0 6px rgba(255,255,255,.8);
+}
+@keyframes twinkle{
+    0%,100%{opacity:.2}
+    50%{opacity:.9}
+}
+
+/* CENTER CARD */
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    padding:44px 70px 40px;
+    border-radius:36px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(24px);
+    box-shadow:0 30px 60px rgba(0,0,0,.6);
+    text-align:center;
+    animation: cardFloat 6s ease-in-out infinite;
+}
+@keyframes cardFloat{
+    0%{transform:translate(-50%,-50%)}
+    50%{transform:translate(-50%,-55%)}
+    100%{transform:translate(-50%,-50%)}
+}
+
+/* TEXT */
+.name{
+    font-size:54px;
+    font-weight:700;
+    color:#f5f6ff;
+    text-shadow:0 0 14px rgba(255,255,255,.35);
+}
+.mid-heart{
+    font-size:34px;
+    margin:12px 0;
+    animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+}
+
+/* CHARACTER */
+.character{
+    width:120px;
+    margin:0 auto 12px;
+    cursor:pointer;
+    animation: charFloat 4s ease-in-out infinite;
+}
+@keyframes charFloat{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+    100%{transform:translateY(0)}
+}
+.character.bounce{
+    animation: bounce .4s ease;
+}
+@keyframes bounce{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.18)}
+    100%{transform:scale(1)}
+}
+
+/* LOVE POP */
+.pop-love{
+    position:absolute;
+    font-size:20px;
+    pointer-events:none;
+    animation: popLove 1.3s ease forwards;
+    filter: drop-shadow(0 0 10px rgba(255,60,60,.8));
+}
+@keyframes popLove{
+    0%{opacity:0;transform:translate(0,0) scale(.5)}
+    30%{opacity:1;transform:translate(0,-10px) scale(1)}
+    100%{opacity:0;transform:translate(var(--x), -70px) scale(1.4)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <!-- SVG CHARACTER -->
+    <svg class="character" id="character" viewBox="0 0 200 200">
+        <circle cx="100" cy="90" r="55" fill="#ffd6e8"/>
+
+        <!-- eyes -->
+        <circle cx="80" cy="85" r="6" fill="#333"/>
+        <circle cx="120" cy="85" r="6" fill="#333"/>
+
+        <!-- blush -->
+        <circle id="blushL" cx="70" cy="105" r="8" fill="#ff9bb3" opacity=".6"/>
+        <circle id="blushR" cx="130" cy="105" r="8" fill="#ff9bb3" opacity=".6"/>
+
+        <!-- mouth -->
+        <path id="mouth"
+              d="M85 110 Q100 120 115 110"
+              stroke="#333" stroke-width="4" fill="none"/>
+    </svg>
+
+    <div class="name">Nala</div>
+    <div class="mid-heart">❤️</div>
+    <div class="name">Jamal</div>
+</div>
+
+<script>
+/* BACKGROUND RED HEART */
+for(let i=0;i<160;i++){
+    const l=document.createElement("div");
+    l.className="love";
+    l.innerText="❤️";
+    l.style.left=Math.random()*100+"vw";
+    l.style.top=Math.random()*100+"vh";
+    l.style.fontSize=(12+Math.random()*14)+"px";
+    l.style.animationDuration=(5+Math.random()*5)+"s";
+    l.style.animationDelay=(Math.random()*5)+"s";
+    document.body.appendChild(l);
+}
+
+/* SPARKLE */
+for(let i=0;i<120;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDuration=(2+Math.random()*3)+"s";
+    s.style.animationDelay=(Math.random()*3)+"s";
+    document.body.appendChild(s);
+}
+
+/* RANDOM FACE + LOVE POP */
+const char = document.getElementById("character");
+const mouth = document.getElementById("mouth");
+const blushL = document.getElementById("blushL");
+const blushR = document.getElementById("blushR");
+
+const faces = [
+    () => { // senyum
+        mouth.setAttribute("d","M85 110 Q100 120 115 110");
+        blushL.setAttribute("opacity",".6");
+        blushR.setAttribute("opacity",".6");
+    },
+    () => { // malu
+        mouth.setAttribute("d","M95 115 Q100 118 105 115");
+        blushL.setAttribute("opacity","1");
+        blushR.setAttribute("opacity","1");
+    },
+    () => { // ketawa
+        mouth.setAttribute("d","M80 105 Q100 130 120 105");
+        blushL.setAttribute("opacity",".8");
+        blushR.setAttribute("opacity",".8");
+    }
+];
+
+char.addEventListener("click",()=>{
+    char.classList.add("bounce");
+    setTimeout(()=>char.classList.remove("bounce"),300);
+
+    const face = faces[Math.floor(Math.random()*faces.length)];
+    face();
+
+    for(let i=0;i<6;i++){
+        const pop=document.createElement("div");
+        pop.className="pop-love";
+        pop.innerText="❤️";
+        pop.style.left="50%";
+        pop.style.top="45%";
+        pop.style.setProperty("--x",(Math.random()*80-40)+"px");
+        document.body.appendChild(pop);
+        setTimeout(()=>pop.remove(),1300);
+    }
+
+    setTimeout(()=>faces[0](),1200);
+});
+</script>
+
+</body>
+<audio id="bgMusic" controls>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+</html>
